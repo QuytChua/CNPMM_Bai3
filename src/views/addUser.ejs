@@ -83,11 +83,34 @@
         text-align: center;
         margin-top: 30px;
       }
+      .error-messages {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        border-radius: 5px;
+        padding: 10px;
+        margin-bottom: 20px;
+      }
+      .error-messages ul {
+        margin: 0;
+        padding-left: 20px;
+      }
     </style>
   </head>
   <body>
     <div class="container">
       <h2>➕ Thêm người dùng mới</h2>
+
+      <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+      <div class="error-messages">
+        <strong>❌ Có lỗi xảy ra:</strong>
+        <ul>
+          <% errors.forEach(error => { %>
+          <li><%= error %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
 
       <form action="/add" method="POST">
         <div class="form-group">
@@ -96,6 +119,7 @@
             type="text"
             id="firstName"
             name="firstName"
+            value="<%= typeof user !== 'undefined' && user ? user.firstName || '' : '' %>"
             required
             placeholder="Nhập tên..."
           />
@@ -107,6 +131,7 @@
             type="text"
             id="lastName"
             name="lastName"
+            value="<%= typeof user !== 'undefined' && user ? user.lastName || '' : '' %>"
             required
             placeholder="Nhập họ..."
           />
@@ -118,6 +143,7 @@
             type="email"
             id="email"
             name="email"
+            value="<%= typeof user !== 'undefined' && user ? user.email || '' : '' %>"
             required
             placeholder="Nhập email..."
           />
@@ -130,7 +156,9 @@
             name="address"
             required
             placeholder="Nhập địa chỉ..."
-          ></textarea>
+          >
+<%= typeof user !== 'undefined' && user ? user.address || '' : '' %></textarea
+          >
         </div>
 
         <div class="form-actions">
